@@ -25,9 +25,14 @@ class openproject::repository (
     'Debian': {
       require apt
 
+      $location = $facts['os']['name'] ? {
+        'Debian' => "https://dl.packager.io/srv/deb/opf/openproject/stable/${release_major}/debian/",
+        'Ubuntu' => "https://packages.openproject.com/srv/deb/opf/openproject/stable/${release_major}/ubuntu/",
+      }
+
       apt::source { 'openproject':
         *      => $apt_sources + {
-          'location' => "https://dl.packager.io/srv/deb/opf/openproject/stable/${release_major}/debian",
+          'location' => $location,
         },
         notify => Exec['apt_update'],
       }

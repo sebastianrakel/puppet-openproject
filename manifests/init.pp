@@ -16,7 +16,7 @@ class openproject (
   Integer $release_major,
   Boolean $enable_full_text_extract,
 ) {
-  unless $facts['os']['name'] == 'Debian' or $facts['os']['family'] == 'RedHat' {
+  unless $facts['os']['name'] == 'Debian' or $facts['os']['family'] == 'RedHat' or $facts['os']['name'] == 'Ubuntu' {
     fail('Unsupported Operating system!')
   }
   unless $facts['os']['architecture'] in ['amd64', 'x86_64'] {

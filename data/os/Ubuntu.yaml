@@ -1,0 +1,24 @@
+---
+openproject::repository::apt_sources:
+  comment: 'OpenProject APT repository - https://www.openproject.org/docs/installation-and-operations/installation/packaged/#debian-installation'
+  include:
+    deb: true
+    src: false
+  key:
+    checksum: 'sha256'
+    checksum_value: 'ddbfd5f7d49c7766f9188387fd709ae5e0fef98311b2b6853fa618bba3a258ef'
+    name: 'openproject.gpg'
+    source: 'https://packages.openproject.com/srv/deb/opf/openproject/gpg-key.gpg'
+  release: "24.04"
+  repos: 'main'
+openproject::full_text_extract_packages:
+  - 'catdoc'
+  - 'unrtf'
+  - 'poppler-utils'
+  - 'tesseract-ocr'
+openproject::install::package_hold: 'none'
+openproject::system_requirements:
+  - 'apt-transport-https'
+  - 'ca-certificates'
+  - 'wget'
+  - 'gpg'
