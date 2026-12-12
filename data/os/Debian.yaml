@@ -6,9 +6,9 @@ openproject::repository::apt_sources:
     src: false
   key:
     checksum: 'sha256'
-    checksum_value: '35ee80b7fca522dc8f418e81ff20ae189e957f0216f1e47c29cca2cd5f0069e0'
-    name: 'openproject.asc'
-    source: 'https://dl.packager.io/srv/opf/openproject/key'
+    checksum_value: 'ddbfd5f7d49c7766f9188387fd709ae5e0fef98311b2b6853fa618bba3a258ef'
+    name: 'openproject.gpg'
+    source: 'https://packages.openproject.com/srv/deb/opf/openproject/gpg-key.gpg'
   release: "%{facts.os.distro.release.major}"
   repos: 'main'
 openproject::full_text_extract_packages:

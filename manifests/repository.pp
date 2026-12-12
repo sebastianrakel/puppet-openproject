@@ -27,7 +27,7 @@ class openproject::repository (
 
       apt::source { 'openproject':
         *      => $apt_sources + {
-          'location' => "https://dl.packager.io/srv/deb/opf/openproject/stable/${release_major}/debian",
+          'location' => " https://packages.openproject.com/srv/deb/opf/openproject/stable/${release_major}/debian",
         },
         notify => Exec['apt_update'],
       }
